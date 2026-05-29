@@ -1,0 +1,15 @@
+# Checkov configuration
+# framework: terraform tells Checkov to scan Terraform files
+# skip-check excludes checks that cannot be satisfied in a lab context
+# without additional infrastructure (KMS keys, EC2 instances, etc.)
+
+framework:
+  - terraform
+
+skip-check:
+  - CKV_AWS_145   # KMS encryption - we use AES256, valid for lab
+  - CKV2_AWS_62   # S3 event notifications - not a planned misconfig
+  - CKV2_AWS_5    # Security group attachment - no EC2 in lab
+  - CKV2_AWS_61   # S3 lifecycle configuration - not a planned misconfig
+  - CKV_AWS_144   # S3 cross-region replication - not a planned misconfig
+  - CKV_AWS_273   # IAM user vs SSO - not applicable in lab context

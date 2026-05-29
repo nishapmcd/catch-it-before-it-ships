@@ -1,0 +1,13 @@
+{
+  "name": "catch-it-before-it-ships",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform",
+        "bridgecrew.checkov"
+      ]
+    }
+  }
+}
